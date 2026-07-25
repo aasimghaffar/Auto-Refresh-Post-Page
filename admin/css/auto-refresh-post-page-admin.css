@@ -1,0 +1,893 @@
+/**
+ * Auto Refresh Post & Page — Admin UI
+ * Palette drawn from the plugin logo:
+ *   Deep navy  #262254 / #312e81
+ *   Blues      #2f7fd1 / #57b8e8
+ *   Teal       #45c4bc
+ *   Emerald    #10b981 (active)  |  Amber #f59e0b (paused)
+ */
+
+:root {
+	--arpp-navy: #262254;
+	--arpp-navy-2: #312e81;
+	--arpp-indigo: #4f46e5;
+	--arpp-blue: #2f7fd1;
+	--arpp-sky: #57b8e8;
+	--arpp-teal: #45c4bc;
+	--arpp-emerald: #10b981;
+	--arpp-amber: #f59e0b;
+	--arpp-ink: #1e293b;
+	--arpp-muted: #64748b;
+	--arpp-line: #e2e8f0;
+	--arpp-bg: #f1f5f9;
+	--arpp-card: #ffffff;
+	--arpp-radius: 14px;
+	--arpp-shadow: 0 1px 3px rgba(38, 34, 84, 0.08), 0 10px 30px -12px rgba(38, 34, 84, 0.18);
+	--arpp-trans: all 0.3s ease;
+}
+
+.arpp-wrap {
+	max-width: 1080px;
+	margin: 24px auto 120px;
+	color: var(--arpp-ink);
+	font-size: 14px;
+}
+
+.arpp-wrap *,
+.arpp-wrap *::before,
+.arpp-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* ============ Header ============ */
+.arpp-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 16px;
+	padding: 26px 30px;
+	border-radius: var(--arpp-radius);
+	background:
+		radial-gradient(600px 220px at 110% -40%, rgba(87, 184, 232, 0.35), transparent 60%),
+		radial-gradient(500px 220px at -10% 130%, rgba(69, 196, 188, 0.25), transparent 60%),
+		linear-gradient(120deg, var(--arpp-navy) 0%, var(--arpp-navy-2) 55%, var(--arpp-blue) 130%);
+	box-shadow: var(--arpp-shadow);
+	color: #fff;
+}
+
+.arpp-header__brand {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.arpp-header__logo {
+	width: 56px;
+	height: 56px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.92);
+	padding: 6px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.arpp-header__title {
+	margin: 0;
+	color: #fff;
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: 0.5px;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.arpp-header__subtitle {
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 4px;
+	color: var(--arpp-teal);
+}
+
+.arpp-header__version {
+	display: inline-block;
+	margin-top: 6px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.14);
+	font-size: 11px;
+	font-weight: 600;
+	color: #e0e7ff;
+}
+
+.arpp-header__meta {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.arpp-counter {
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.12);
+	color: #e0e7ff;
+	font-size: 12.5px;
+}
+
+.arpp-counter strong {
+	color: #fff;
+	font-size: 15px;
+	margin-right: 4px;
+}
+
+/* ============ Badges & chips ============ */
+.arpp-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 16px;
+	border-radius: 999px;
+	font-weight: 700;
+	font-size: 12.5px;
+	letter-spacing: 0.4px;
+	transition: var(--arpp-trans);
+}
+
+.arpp-badge__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: currentColor;
+	box-shadow: 0 0 0 0 currentColor;
+	animation: arpp-pulse 2s infinite;
+}
+
+@keyframes arpp-pulse {
+	0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35); }
+	70% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
+	100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+.arpp-badge--active {
+	background: rgba(16, 185, 129, 0.18);
+	color: #6ee7b7;
+	border: 1px solid rgba(110, 231, 183, 0.5);
+}
+
+.arpp-badge--paused {
+	background: rgba(245, 158, 11, 0.18);
+	color: #fcd34d;
+	border: 1px solid rgba(252, 211, 77, 0.5);
+}
+
+.arpp-chip {
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: 0.3px;
+}
+
+.arpp-chip--on {
+	background: #d1fae5;
+	color: #047857;
+}
+
+.arpp-chip--off {
+	background: #f1f5f9;
+	color: var(--arpp-muted);
+}
+
+/* ============ Tabs ============ */
+.arpp-tabs {
+	display: flex;
+	gap: 6px;
+	margin: 22px 0 18px;
+	padding: 6px;
+	border-radius: var(--arpp-radius);
+	background: var(--arpp-card);
+	box-shadow: var(--arpp-shadow);
+	overflow-x: auto;
+}
+
+.arpp-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 11px 18px;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--arpp-muted);
+	font-size: 13.5px;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: var(--arpp-trans);
+}
+
+.arpp-tab .dashicons {
+	font-size: 17px;
+	width: 17px;
+	height: 17px;
+}
+
+.arpp-tab:hover {
+	background: #eef2ff;
+	color: var(--arpp-indigo);
+}
+
+.arpp-tab.is-active {
+	background: linear-gradient(120deg, var(--arpp-indigo), var(--arpp-blue));
+	color: #fff;
+	box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.55);
+}
+
+/* ============ Panels & cards ============ */
+.arpp-panel {
+	display: none;
+	animation: arpp-fade 0.25s ease;
+}
+
+.arpp-panel.is-active {
+	display: block;
+}
+
+@keyframes arpp-fade {
+	from { opacity: 0; transform: translateY(6px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.arpp-card {
+	background: var(--arpp-card);
+	border-radius: var(--arpp-radius);
+	box-shadow: var(--arpp-shadow);
+	padding: 24px 26px;
+	margin-bottom: 18px;
+}
+
+.arpp-card__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 18px;
+	margin-bottom: 14px;
+}
+
+.arpp-card__head h2 {
+	margin: 0 0 4px;
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--arpp-navy);
+}
+
+.arpp-card__head p {
+	margin: 0;
+	color: var(--arpp-muted);
+	font-size: 13px;
+	max-width: 640px;
+}
+
+.arpp-subhead {
+	margin: 26px 0 10px;
+	font-size: 14.5px;
+	color: var(--arpp-navy);
+}
+
+/* ============ Switches ============ */
+.arpp-switch {
+	position: relative;
+	display: inline-block;
+	width: 52px;
+	height: 28px;
+	flex: 0 0 auto;
+}
+
+.arpp-switch--sm {
+	width: 42px;
+	height: 24px;
+}
+
+.arpp-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.arpp-switch__slider {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+	background: #cbd5e1;
+	cursor: pointer;
+	transition: var(--arpp-trans);
+}
+
+.arpp-switch__slider::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+	transition: var(--arpp-trans);
+}
+
+.arpp-switch--sm .arpp-switch__slider::before {
+	width: 18px;
+	height: 18px;
+}
+
+.arpp-switch input:checked + .arpp-switch__slider {
+	background: linear-gradient(120deg, var(--arpp-teal), var(--arpp-emerald));
+}
+
+.arpp-switch input:checked + .arpp-switch__slider::before {
+	transform: translateX(24px);
+}
+
+.arpp-switch--sm input:checked + .arpp-switch__slider::before {
+	transform: translateX(18px);
+}
+
+.arpp-switch input:focus-visible + .arpp-switch__slider {
+	outline: 2px solid var(--arpp-indigo);
+	outline-offset: 2px;
+}
+
+/* ============ Inputs ============ */
+.arpp-input,
+.arpp-select {
+	width: 100%;
+	max-width: 420px;
+	padding: 9px 12px;
+	border: 1px solid var(--arpp-line);
+	border-radius: 10px;
+	background: #fff;
+	color: var(--arpp-ink);
+	font-size: 13.5px;
+	transition: var(--arpp-trans);
+}
+
+.arpp-input--sm,
+.arpp-select--sm {
+	max-width: 150px;
+	padding: 7px 10px;
+}
+
+.arpp-input:focus,
+.arpp-select:focus {
+	border-color: var(--arpp-indigo);
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+	outline: none;
+}
+
+.arpp-color {
+	width: 64px;
+	height: 40px;
+	padding: 2px;
+	border: 1px solid var(--arpp-line);
+	border-radius: 10px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.arpp-field {
+	margin-top: 16px;
+}
+
+.arpp-field > label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+	color: var(--arpp-navy);
+	font-size: 13px;
+}
+
+.arpp-field-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 6px 24px;
+}
+
+.arpp-hint {
+	display: block;
+	margin-top: 6px;
+	color: var(--arpp-muted);
+	font-size: 12.5px;
+}
+
+.arpp-conditional {
+	display: none;
+}
+
+.arpp-conditional.is-visible {
+	display: block;
+}
+
+/* ============ Bulk row & table ============ */
+.arpp-bulk {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 12px 14px;
+	margin-bottom: 14px;
+	border: 1px dashed var(--arpp-line);
+	border-radius: 12px;
+	background: #f8fafc;
+}
+
+.arpp-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--arpp-ink);
+}
+
+.arpp-check input {
+	accent-color: var(--arpp-indigo);
+	width: 16px;
+	height: 16px;
+}
+
+.arpp-check--pill {
+	padding: 8px 14px;
+	border: 1px solid var(--arpp-line);
+	border-radius: 999px;
+	background: #fff;
+	transition: var(--arpp-trans);
+	font-weight: 500;
+}
+
+.arpp-check--pill:hover {
+	border-color: var(--arpp-sky);
+}
+
+.arpp-check--pill:has(input:checked) {
+	background: #eef2ff;
+	border-color: var(--arpp-indigo);
+	color: var(--arpp-indigo);
+	font-weight: 600;
+}
+
+.arpp-roles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.arpp-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.arpp-table th {
+	text-align: left;
+	padding: 10px 12px;
+	font-size: 11.5px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+	color: var(--arpp-muted);
+	border-bottom: 2px solid var(--arpp-line);
+}
+
+.arpp-table td {
+	padding: 12px;
+	border-bottom: 1px solid var(--arpp-line);
+	vertical-align: middle;
+}
+
+.arpp-table tbody tr {
+	transition: var(--arpp-trans);
+}
+
+.arpp-table tbody tr:hover {
+	background: #f8fafc;
+}
+
+.arpp-table__toggle {
+	width: 70px;
+}
+
+.arpp-rule__label {
+	display: block;
+	color: var(--arpp-navy);
+}
+
+.arpp-rule__slug {
+	font-size: 11px;
+	color: var(--arpp-muted);
+	background: #f1f5f9;
+	padding: 1px 6px;
+	border-radius: 6px;
+}
+
+.arpp-table--doc td,
+.arpp-table--doc th {
+	font-size: 13px;
+}
+
+/* ============ Mode cards ============ */
+.arpp-mode-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 14px;
+}
+
+.arpp-mode {
+	position: relative;
+	display: block;
+	padding: 18px;
+	border: 2px solid var(--arpp-line);
+	border-radius: 12px;
+	cursor: pointer;
+	transition: var(--arpp-trans);
+}
+
+.arpp-mode input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.arpp-mode .dashicons {
+	font-size: 26px;
+	width: 26px;
+	height: 26px;
+	color: var(--arpp-blue);
+	margin-bottom: 8px;
+}
+
+.arpp-mode strong {
+	display: block;
+	color: var(--arpp-navy);
+	margin-bottom: 4px;
+}
+
+.arpp-mode p {
+	margin: 0;
+	color: var(--arpp-muted);
+	font-size: 12.5px;
+}
+
+.arpp-mode:hover {
+	border-color: var(--arpp-sky);
+	transform: translateY(-2px);
+}
+
+.arpp-mode.is-selected {
+	border-color: var(--arpp-indigo);
+	background: linear-gradient(180deg, #eef2ff, #fff 70%);
+	box-shadow: 0 10px 24px -14px rgba(79, 70, 229, 0.6);
+}
+
+/* ============ Option rows ============ */
+.arpp-option-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--arpp-line);
+}
+
+.arpp-option-row:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.arpp-option-row strong {
+	color: var(--arpp-navy);
+}
+
+.arpp-option-row p {
+	margin: 3px 0 0;
+	color: var(--arpp-muted);
+	font-size: 12.5px;
+	max-width: 620px;
+}
+
+/* ============ Segmented control ============ */
+.arpp-seg {
+	display: inline-flex;
+	padding: 4px;
+	gap: 4px;
+	border-radius: 10px;
+	background: #f1f5f9;
+}
+
+.arpp-seg__btn {
+	border: 0;
+	padding: 8px 16px;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--arpp-muted);
+	font-weight: 600;
+	font-size: 13px;
+	cursor: pointer;
+	transition: var(--arpp-trans);
+}
+
+.arpp-seg__btn.is-active {
+	background: #fff;
+	color: var(--arpp-indigo);
+	box-shadow: 0 2px 8px rgba(38, 34, 84, 0.14);
+}
+
+/* ============ Preview ============ */
+.arpp-preview {
+	margin-top: 22px;
+}
+
+.arpp-preview > label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 600;
+	color: var(--arpp-navy);
+	font-size: 13px;
+}
+
+.arpp-preview__stage {
+	position: relative;
+	height: 120px;
+	border-radius: 12px;
+	background:
+		linear-gradient(120deg, rgba(38, 34, 84, 0.92), rgba(47, 127, 209, 0.85)),
+		repeating-linear-gradient(45deg, #334155 0 12px, #3b4a63 12px 24px);
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.arpp-preview__bar {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 5px;
+	background: rgba(255, 255, 255, 0.18);
+}
+
+.arpp-preview__bar span {
+	display: block;
+	height: 100%;
+	width: 65%;
+	background: var(--arpp-teal);
+	border-radius: 0 4px 4px 0;
+	animation: arpp-bar 3s linear infinite;
+}
+
+@keyframes arpp-bar {
+	from { width: 100%; }
+	to { width: 0%; }
+}
+
+.arpp-preview__bar.at-bottom {
+	top: auto;
+	bottom: 0;
+}
+
+.arpp-preview__circle {
+	position: relative;
+	width: 64px;
+	height: 64px;
+	display: none;
+}
+
+.arpp-preview__circle svg {
+	width: 64px;
+	height: 64px;
+	transform: rotate(-90deg);
+}
+
+.arpp-preview__track,
+.arpp-preview__progress {
+	fill: none;
+	stroke-width: 4;
+}
+
+.arpp-preview__track {
+	stroke: rgba(255, 255, 255, 0.25);
+}
+
+.arpp-preview__progress {
+	stroke: var(--arpp-teal);
+	stroke-linecap: round;
+	stroke-dasharray: 119.4;
+	animation: arpp-circle 3s linear infinite;
+}
+
+@keyframes arpp-circle {
+	from { stroke-dashoffset: 0; }
+	to { stroke-dashoffset: 119.4; }
+}
+
+.arpp-preview__circle em {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #fff;
+	font-style: normal;
+	font-weight: 700;
+	font-size: 15px;
+}
+
+.arpp-preview__stage.show-circle .arpp-preview__bar {
+	display: none;
+}
+
+.arpp-preview__stage.show-circle .arpp-preview__circle {
+	display: block;
+}
+
+/* ============ Shortcode docs ============ */
+.arpp-shortcode-doc {
+	display: grid;
+	gap: 10px;
+}
+
+.arpp-code {
+	position: relative;
+	padding: 14px 16px;
+	border: 1px solid var(--arpp-line);
+	border-left: 4px solid var(--arpp-teal);
+	border-radius: 10px;
+	background: #f8fafc;
+	cursor: copy;
+	transition: var(--arpp-trans);
+}
+
+.arpp-code:hover {
+	border-color: var(--arpp-indigo);
+	background: #eef2ff;
+}
+
+.arpp-code code {
+	display: block;
+	background: transparent;
+	color: var(--arpp-navy-2);
+	font-size: 13px;
+	padding: 0;
+	word-break: break-word;
+}
+
+.arpp-code span {
+	display: block;
+	margin-top: 5px;
+	color: var(--arpp-muted);
+	font-size: 12.5px;
+}
+
+.arpp-code::after {
+	content: attr(data-copied);
+	position: absolute;
+	top: 10px;
+	right: 12px;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--arpp-emerald);
+}
+
+.arpp-tips {
+	margin: 8px 0 0 18px;
+	color: var(--arpp-muted);
+}
+
+.arpp-tips li {
+	margin-bottom: 6px;
+}
+
+/* ============ Buttons & save bar ============ */
+.arpp-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 11px 22px;
+	border: 0;
+	border-radius: 12px;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: var(--arpp-trans);
+}
+
+.arpp-btn .dashicons {
+	font-size: 17px;
+	width: 17px;
+	height: 17px;
+}
+
+.arpp-btn--primary {
+	background: linear-gradient(120deg, var(--arpp-indigo), var(--arpp-blue));
+	color: #fff;
+	box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.65);
+}
+
+.arpp-btn--primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 30px -8px rgba(79, 70, 229, 0.75);
+}
+
+.arpp-btn--primary:disabled {
+	opacity: 0.65;
+	cursor: wait;
+	transform: none;
+}
+
+.arpp-btn--ghost {
+	background: #fff;
+	color: var(--arpp-indigo);
+	border: 1px solid var(--arpp-indigo);
+	padding: 8px 16px;
+	border-radius: 10px;
+	font-size: 13px;
+}
+
+.arpp-btn--ghost:hover {
+	background: #eef2ff;
+}
+
+.arpp-savebar {
+	position: fixed;
+	right: 32px;
+	bottom: 32px;
+	z-index: 9990;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.arpp-savebar__msg {
+	padding: 9px 16px;
+	border-radius: 10px;
+	background: var(--arpp-navy);
+	color: #fff;
+	font-size: 13px;
+	opacity: 0;
+	transform: translateY(6px);
+	transition: var(--arpp-trans);
+	pointer-events: none;
+}
+
+.arpp-savebar__msg.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.arpp-savebar__msg.is-error {
+	background: #b91c1c;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 782px) {
+	.arpp-header {
+		padding: 20px;
+	}
+
+	.arpp-card {
+		padding: 18px;
+	}
+
+	.arpp-table th:nth-child(5),
+	.arpp-table td:nth-child(5) {
+		display: none;
+	}
+
+	.arpp-savebar {
+		right: 16px;
+		bottom: 16px;
+		left: 16px;
+		justify-content: flex-end;
+	}
+}
