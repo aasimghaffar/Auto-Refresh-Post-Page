@@ -2,121 +2,128 @@
 Contributors: cubixsol
 Tags: auto refresh, page refresh, post refresh, countdown timer, ajax refresh
 Requires at least: 5.8
-Tested up to: 6.8
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
-Automatically refresh posts and pages on a schedule — full reload or smart AJAX refresh, with a countdown timer, role exemptions and smart pausing.
+Auto refresh posts and pages on a schedule — full reloads or seamless AJAX updates, countdown timers, role exclusions and smart pausing.
 
 == Description ==
 
-Auto Refresh Post & Page keeps your content fresh without visitors lifting a finger. Perfect for live blogs, score boards, dashboards, auction listings, stock tickers, queue displays and any page that changes frequently.
+**Auto Refresh Post & Page** delivers real-time content delivery without requiring manual user intervention. It is the ideal solution for live blogs, sports scoreboards, analytics dashboards, auction listings, financial tickers, real-time queues, or any dynamic content platform where up-to-the-minute accuracy is critical.
 
-Version 2.0 is a complete rebuild with a modern settings dashboard and a set of features designed for real-world sites:
+https://www.youtube.com/watch?v=OACE25uWQIs
 
-**Dual refresh modes**
+Engineered for performance and a seamless user experience, Version 2.0 introduces a centralized configuration dashboard alongside an enterprise-grade feature set designed to optimize both front-end engagement and back-end efficiency.
 
-* **Full Page Reload** — the classic, works everywhere.
-* **Smart Content Refresh (AJAX)** — fetches the page in the background and swaps only the container you choose (e.g. `#main-content`). No flicker, no scroll jump. Falls back to a full reload automatically if the target can't be found.
+### Core Features
 
-**Visual countdown timer**
+* **Dual Refresh Architecture**
+    * **Full Page Reload:** The dependable fallback that guarantees compatibility across all WordPress themes and hosting environments.
+    * **Smart Content Refresh (AJAX):** Background fetching that dynamically swaps only your designated container element (e.g., `#main-content`). This eliminates screen flicker, prevents scroll jumps, and heavily reduces bandwidth consumption. If the target element cannot be found, it gracefully degrades to a full reload automatically.
+* **Interactive Visual Countdown Timers**
+    * Deploy an optional progress bar aligned to the top or bottom of the viewport, or use a floating circular widget.
+    * Fully customizable branding via custom hex color pickers and localized text labels.
+* **Intelligent Behavioral Pausing**
+    * **Activity-Aware:** Automatically pauses the refresh sequence while a user is actively typing in a form or hovering over content to prevent lost data or interrupted interactions.
+    * **Resource-Aware:** Automatically pauses executions in background browser tabs to conserve server resources and client battery life, resuming instantly upon focus.
+    * **Developer/Bypass Friendly:** Temporarily suppress refreshing on any frontend URL by simply appending `?no_refresh=true`.
+* **Granular Access Control & Exclusions**
+    * Isolate specific user roles (such as Administrators or Editors) to ensure content creation and site management tasks remain uninterrupted.
+* **Targeted Rule Engines**
+    * **Global Strategies:** Define refreshing intervals globally per custom post type in seconds, minutes, or hours.
+    * **Granular Overrides:** Tailor individual parameters (custom intervals, dedicated modes, or total deactivation) directly inside the WordPress Gutenberg or Classic block editor.
 
-* Optional progress bar (top or bottom of the page) or a floating circular widget.
-* Pick your own accent color and label.
+### Robust Developer API & Shortcodes
 
-**Smart pausing**
-
-* Pauses while a visitor is typing in a form or hovering the content area, so you never refresh someone mid-comment.
-* Pauses in hidden browser tabs and resumes on return.
-* Append `?no_refresh=true` to any URL to disable refreshing for that visit.
-
-**User role exemptions**
-
-* Exclude Administrators, Editors or any role from being refreshed so nobody's work gets interrupted.
-
-**Granular rules**
-
-* Global rules per post type with second/minute/hour intervals.
-* Per-post overrides (custom interval, custom mode, or disable entirely) right in the post editor.
-* A flexible shortcode for local control:
+Take localized control of any content block via our powerful shortcode integration:
 
 `[auto_refresh interval="30" mode="ajax" target="#main-content" show_timer="true" style="circle" color="#45c4bc"]`
 
-**Built for production**
+* `interval`: Refresh frequency value (minimum effective value is 2 seconds).
+* `unit`: Interval unit — `seconds`, `minutes`, or `hours` (default: seconds).
+* `mode`: Choose between `reload` or `ajax`.
+* `target`: The target DOM CSS selector for AJAX replacement.
+* `show_timer`: Toggle visual feedback (`true`/`false`).
+* `style`: Timer display format (`bar` or `circle`).
+* `color`: Hex accent color for the inline timer.
+* `label`: Optional text label rendered beside the countdown.
 
-* Nonce and capability checks on every write operation.
-* All input sanitized, all output escaped.
-* Settings from version 1.x are migrated automatically.
-* Clean uninstall — removes its own options and post meta.
+### Built for Production Environments
+
+* **Security First:** Strict WordPress nonce validation and user capability verifications protect every underlying write operation.
+* **Data Integrity:** Deep sanitization pipelines for all user inputs and proper context-aware escaping on output generation.
+* **Zero-Downtime Migration:** Legacy 1.x installations are automatically migrated safely to the modern 2.0 schema upon activation.
+* **100% Clean Uninstall:** Deactivating the plugin preserves all of your settings, while uninstalling it completely purges database options and post meta, leaving zero footprint.
 
 == Installation ==
 
-1. Install through the WordPress plugin directory, or upload the files to `/wp-content/plugins/`.
-2. Activate the plugin through the 'Plugins' menu.
-3. Open **Auto Refresh** in the admin menu.
-4. Enable the post types you want, set an interval, and save.
-5. (Optional) Fine-tune individual posts from the "Auto Refresh Post & Page" box in the post editor.
+1. Log into your WordPress Dashboard and navigate to **Plugins > Add New**.
+2. Search for `Auto Refresh Post & Page`, or upload the `.zip` archive via the **Upload Plugin** interface.
+3. Activate the plugin through the **Plugins** menu.
+4. Access the dedicated **Auto Refresh** settings page from your admin sidebar menu.
+5. Define your global post types, establish desired refresh intervals, and click **Save Changes**.
+6. *(Optional)* Fine-tune specific constraints at the page level via the meta box available directly within your post editor.
 
 == Frequently Asked Questions ==
 
-= What does AJAX mode do exactly? =
+= How exactly does the Smart AJAX Refresh mode operate? =
+Instead of issuing a destructive browser reload, the plugin asynchronously fetches the current page state in the background. It isolates the matching DOM element based on your specified CSS selector, updates only that section, and maintains the user's current scroll position. This bypasses white flashes and ensures a smooth user experience.
 
-Instead of reloading the whole page, the plugin fetches the current URL in the background, extracts the element matching your CSS selector from the fresh copy, and swaps it into the live page. Scroll position is preserved and there is no white flash.
+= What happens if an AJAX CSS selector fails to match any elements? =
+The plugin features a robust error-handling fallback system. If a selector cannot be resolved within the live DOM tree, it automatically initiates a native page reload so your content refresh cycle never fails silently.
 
-= What happens if my selector doesn't match anything? =
+= Can content managers suppress refreshing during editing sessions? =
+Yes. You can exempt specific administrative or editorial roles via the **Refresh Behavior** configurations tab, or append `?no_refresh=true` to the destination URL inside the browser.
 
-The plugin falls back to a normal full page reload, so refreshing never silently breaks.
+= Will my legacy 1.x configurations be preserved during the 2.0 migration? =
+Absolutely. Our architecture intercepts older post-type rules and per-post meta, programmatically standardizing and importing them into the new schema on the initial execution loop of v2.0.
 
-= Can I stop the page refreshing while I edit content? =
+= Is there a threshold for minimum refresh intervals? =
+Yes. To avoid localized browser freezing and alleviate extreme server stress, the plugin enforces a safety floor of 2 seconds. Sub-second queries are normalized automatically up to 2 seconds.
 
-Yes, two ways: add your role to the exemption list in **Refresh Behavior**, or append `?no_refresh=true` to the URL.
-
-= Will my old (1.x) settings survive the update? =
-
-Yes. Post-type rules and per-post intervals from 1.x are migrated automatically the first time 2.0 runs.
-
-= Is there a minimum interval? =
-
-Yes — 2 seconds. Sub-2-second refresh loops can lock up a browser, so shorter values are raised to 2 seconds automatically.
-
-= Does the plugin work with caching plugins? =
-
-Full reload mode works with any cache. AJAX mode adds a cache-busting parameter to the background request so visitors receive fresh content even behind a page cache.
+= Is this solution compatible with WordPress Caching Plugins? =
+Yes. While Full Page Reload mode cooperates naturally with all standard caching layers, AJAX mode adds an automated cache-busting string parameter to the background query, forcing fresh origin fetches while keeping page speed optimized.
 
 == Screenshots ==
 
-1. Modern settings dashboard with post type rules.
-2. Refresh Behavior tab — dual modes, role exemptions and smart pausing.
-3. Design tab — countdown timer with live preview.
-4. Front-end circular countdown widget.
+1. Modern administrative dashboard highlighting post-type rules.
+2. The Refresh Behavior control center displaying role-based exclusions and smart pausing triggers.
+3. Typography and Design control tab featuring countdown timer adjustments with real-time previews.
+4. Front-end representation of the circular countdown widget interface.
 
 == Changelog ==
 
+= 2.0.1 =
+* **Compatibility:** Fully verified and tested against WordPress 7.0 core.
+* **Maintenance:** Restructured plugin header definitions for enhanced metadata readability.
+
 = 2.0.0 =
-* Complete rebuild with a modern, tabbed settings dashboard.
-* New: Smart Content Refresh (AJAX) mode — swap a single container instead of reloading the page.
-* New: front-end countdown timer (progress bar or circular widget) with custom color and position.
-* New: user role exemptions.
-* New: smart pausing — while typing, while hovering content, and in hidden tabs.
-* New: `?no_refresh=true` URL bypass.
-* New: `[auto_refresh]` shortcode with interval, mode, target, timer style, color and label attributes.
-* New: per-post overrides — custom interval, custom mode, or disable per post.
-* New: automatic migration of all 1.x settings.
-* Fixed: removed heavy database writes that ran on every front-end page view.
-* Fixed: mass post-meta updates on every page load replaced with runtime rule resolution.
-* Security: nonce + capability checks on every save; deep sanitization of all settings; escaped output everywhere.
-* Clean uninstall including legacy 1.x data.
+* **Refactor:** Complete system architectural rebuild featuring a state-of-the-art tabbed admin dashboard.
+* **New Feature:** Introduced Smart Content Refresh (AJAX) engine to swap specific DOM nodes seamlessly.
+* **New Feature:** Added visual countdown animations (including linear progress bar and floating wheel layouts) with direct hex control.
+* **New Feature:** Implemented User Role Exclusions.
+* **New Feature:** Created smart pausing hooks linked to focus inputs, element hover states, and hidden browser tabs.
+* **New Feature:** Built the `?no_refresh=true` query parameter exception hook.
+* **New Feature:** Launched extensible `[auto_refresh]` shortcode architecture.
+* **New Feature:** Integrated inline post and page editor overrides for custom workflows.
+* **Optimization:** Purged legacy database routines to optimize front-end rendering performance.
+* **Security:** Integrated deep context-specific sanitization, nonce verification, and strict output escaping.
+* **Housekeeping:** Embedded clean uninstallation schemas to wipe obsolete 1.x entries.
 
 = 1.0.2 =
-* Added a user role select field per post type.
-* Added a Last Refreshed column.
+* Added selective user-role sorting configurations per active post type.
+* Introduced "Last Refreshed" reporting column to administration grids.
 
 = 1.0.1 =
-* Added time unit select field (Hours, Minutes, Seconds).
+* Added native time-unit selectors accepting Hours, Minutes, and Seconds inputs.
 
 == Upgrade Notice ==
 
+= 2.0.1 =
+Maintenance release confirming total compatibility with WordPress 7.0 frameworks.
+
 = 2.0.0 =
-Major upgrade: new dashboard, AJAX refresh mode, countdown timer, role exemptions and smart pausing. Your 1.x settings are migrated automatically.
+Critical generation upgrade. Introducing dynamic AJAX refresh pipelines, countdown UI, behavioral pausing routines, and user exceptions. Previous configurations are successfully migrated automatically on asset load.
